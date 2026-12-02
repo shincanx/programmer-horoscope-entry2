@@ -28,9 +28,8 @@ function checkLine(line) {
 function writeEntry(line) {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
-  const target = join(outDir, "entry.txt");
-  writeFileSync(target, line + "\n", "utf8");
-  return target;
+  writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
+  return join(outDir, "entry.txt");
 }
 
 checkLine(HOROSCOPE);
